@@ -4,7 +4,9 @@ import { EPSILON } from '../utils/constants.js';
 
 export class PyramidService {
   calculateBaseArea(pyramid: Pyramid): number {
-    const { base1, base2, base3, base4 } = pyramid;
+    const {
+      base1, base2, base3, base4,
+    } = pyramid;
     const area1 = Math.abs(
       (base1.x * (base2.y - base3.y)
         + base2.x * (base3.y - base1.y)
@@ -19,7 +21,9 @@ export class PyramidService {
   }
 
   calculateHeight(pyramid: Pyramid): number {
-    const { base1, base2, base3, base4, apex } = pyramid;
+    const {
+      base1, base2, base3, base4, apex,
+    } = pyramid;
     const baseZ = (base1.z + base2.z + base3.z + base4.z) / 4;
     return Math.abs(apex.z - baseZ);
   }
@@ -37,7 +41,9 @@ export class PyramidService {
   }
 
   private calculateLateralArea(pyramid: Pyramid): number {
-    const { base1, base2, base3, base4, apex } = pyramid;
+    const {
+      base1, base2, base3, base4, apex,
+    } = pyramid;
     const face1 = this.calculateTriangleArea(base1, base2, apex);
     const face2 = this.calculateTriangleArea(base2, base3, apex);
     const face3 = this.calculateTriangleArea(base3, base4, apex);
@@ -62,7 +68,9 @@ export class PyramidService {
   }
 
   isBaseOnCoordinatePlane(pyramid: Pyramid, plane: 'xy' | 'xz' | 'yz'): boolean {
-    const { base1, base2, base3, base4 } = pyramid;
+    const {
+      base1, base2, base3, base4,
+    } = pyramid;
     const basePoints = [base1, base2, base3, base4];
     if (plane === 'xy') {
       return basePoints.every((p) => Math.abs(p.z) < EPSILON);
@@ -94,7 +102,9 @@ export class PyramidService {
     plane: 'xy' | 'xz' | 'yz',
     distance: number,
   ): number {
-    const { base1, base2, base3, base4, apex } = pyramid;
+    const {
+      base1, base2, base3, base4, apex,
+    } = pyramid;
     let baseCoord = 0;
     let apexCoord = 0;
     if (plane === 'xy') {
@@ -125,7 +135,9 @@ export class PyramidService {
     axis: 'x' | 'y' | 'z',
     distance: number,
   ): boolean {
-    const { base1, base2, base3, base4, apex } = pyramid;
+    const {
+      base1, base2, base3, base4, apex,
+    } = pyramid;
     const allPoints = [base1, base2, base3, base4, apex];
     const intersectsX = this.intersectsPlane(allPoints, 'x', distance);
     const intersectsY = this.intersectsPlane(allPoints, 'y', distance);

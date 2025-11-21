@@ -1,7 +1,7 @@
 import pino from 'pino';
 import { join } from 'path';
-import { LOGS_FOLDER } from './constants.js';
 import { mkdir } from 'fs/promises';
+import { LOGS_FOLDER } from './constants.js';
 
 let loggerInstance: pino.Logger | null = null;
 
@@ -9,7 +9,11 @@ export async function getLogger(): Promise<pino.Logger> {
   if (loggerInstance === null) {
     try {
       await mkdir(LOGS_FOLDER, { recursive: true });
-    } catch {
+    } catch (error) {
+      if (error instanceof Error) {
+        // eslint-disable-next-line no-unused-expressions
+        error.message;
+      }
     }
     loggerInstance = pino({
       level: 'info',

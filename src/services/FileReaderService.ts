@@ -1,8 +1,10 @@
 import { readFile } from 'fs/promises';
 import { join } from 'path';
-import { FileReadException } from '../exceptions/FileReadException.js';
-import { POINT_REGEX, TRIANGLE_REGEX, PYRAMID_REGEX, DATA_FOLDER } from '../utils/constants.js';
 import pino from 'pino';
+import { FileReadException } from '../exceptions/FileReadException.js';
+import {
+  POINT_REGEX, TRIANGLE_REGEX, PYRAMID_REGEX, DATA_FOLDER,
+} from '../utils/constants.js';
 
 const logger = pino();
 

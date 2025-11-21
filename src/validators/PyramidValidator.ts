@@ -5,7 +5,9 @@ import { EPSILON } from '../utils/constants.js';
 
 export class PyramidValidator {
   validate(pyramid: Pyramid): void {
-    const { base1, base2, base3, base4, apex } = pyramid;
+    const {
+      base1, base2, base3, base4, apex,
+    } = pyramid;
     const basePoints = [base1, base2, base3, base4];
     const baseArea = this.calculateBaseArea(basePoints);
     if (baseArea < EPSILON) {
