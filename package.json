@@ -1,25 +1,27 @@
 {
-  "name": "design-patterns-shapes",
+  "name": "design-patterns-file-access",
   "version": "1.0.0",
-  "description": "Shapes application with Point, Triangle, and Pyramid classes",
-  "main": "dist/index.js",
+  "description": "Система управления доступом к файлам с использованием Proxy и Command паттернов",
   "type": "module",
+  "main": "dist/index.js",
   "scripts": {
     "build": "tsc",
-    "test": "jest",
-    "test:watch": "jest --watch",
-    "lint": "eslint . --ext .ts",
-    "lint:fix": "eslint . --ext .ts --fix",
     "start": "node dist/index.js",
-    "demo": "npm run build && node dist/demo.js"
+    "dev": "ts-node --esm src/index.ts",
+    "test": "jest"
   },
   "keywords": [
-    "shapes",
-    "geometry",
-    "design-patterns"
+    "design-patterns",
+    "proxy",
+    "command",
+    "file-access"
   ],
   "author": "",
   "license": "ISC",
+  "dependencies": {
+    "pino": "^8.17.2",
+    "pino-pretty": "^10.3.1"
+  },
   "devDependencies": {
     "@types/jest": "^29.5.12",
     "@types/node": "^20.11.5",
@@ -32,10 +34,5 @@
     "ts-jest": "^29.1.2",
     "ts-node": "^10.9.2",
     "typescript": "^5.3.3"
-  },
-  "dependencies": {
-    "pino": "^8.17.2",
-    "pino-pretty": "^10.3.1"
   }
 }
-
